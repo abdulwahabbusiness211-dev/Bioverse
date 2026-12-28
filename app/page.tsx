@@ -118,7 +118,7 @@ export default function Home() {
           {experiences.map((item, i) => { const Icon = item.icon; return <article className={"experience-card " + item.tone} key={item.title}>
             <div className="experience-meta"><span>{item.tag}</span><span>0{i+1} / 03</span></div>
             <div className="experience-graphic"><div className="graphic-ring ring-a"/><div className="graphic-ring ring-b"/><div className="graphic-core"><Icon size={43} strokeWidth={1.25}/></div><span className="graphic-label">{item.label}</span></div>
-            <h3>{item.title}</h3><p>{item.desc}</p><span className="coming-soon"><a href="/lab/cell-cycle">OPEN MITOSIS LAB <ArrowRight size={13}/></a></span>
+            <h3>{item.title}</h3><p>{item.desc}</p><a className="coming-soon" href={i===0?"/lab/cell":i===1?"/lab/cell-cycle":"/practice"}>{i===0?"OPEN CELL EXPLORER":i===1?"OPEN MITOSIS LAB":"PRACTICE CONCEPTS"} <ArrowRight size={13}/></a>
           </article>; })}
         </div>
       </section>
