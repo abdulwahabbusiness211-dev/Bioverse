@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import MotionSystem from "./components/motion-system";
 
 export const metadata: Metadata = {
   title: "BIOVERSE — Biology, Beyond the Textbook",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body><MotionSystem />{children}</body>
     </html>
   );
 }
