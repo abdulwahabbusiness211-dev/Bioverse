@@ -102,7 +102,7 @@ export default function Home() {
             return <article className="chapter-card" key={chapter.n}>
               <div className="card-top"><span className={"chapter-icon " + chapter.color}><Icon size={21}/></span><span className="chapter-number">CHAPTER {String(chapter.n).padStart(2,"0")}</span></div>
               <h3>{chapter.title}</h3><p>{chapter.desc}</p>
-              <div className="card-bottom"><span>{chapter.topics} sections</span><a href={"/chapters/" + chapters[chapter.n - 1].slug} aria-label={"Explore " + chapter.title}>Explore <ArrowRight size={15}/></a></div>
+              <div className="card-bottom"><span>{chapter.topics} sections</span><a href={"/chapters/" + chapter.n} aria-label={"Explore " + chapter.title}>Explore <ArrowRight size={15}/></a></div>
             </article>;
           })}
           {filtered.length === 0 && <div className="empty-state">No matching chapters. Try another search.</div>}
