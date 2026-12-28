@@ -48,6 +48,8 @@ export default function Home() {
           <a href="#experiences">Visual Lab</a>
           <a href="/practice">Practice</a>
           <a href="/revision">Revision</a>
+          <a href="/tutor">AI Tutor</a>
+          <a href="/progress">Progress</a>
         </nav>
         <div className="top-actions">
           <a className="quiet-link" href="#chapters">Explore chapters</a>
