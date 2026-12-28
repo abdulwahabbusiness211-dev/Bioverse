@@ -1,6 +1,7 @@
 name: BIOVERSE CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
@@ -17,7 +18,7 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
       - name: TypeScript check
         run: npm run typecheck
       - name: Production build
