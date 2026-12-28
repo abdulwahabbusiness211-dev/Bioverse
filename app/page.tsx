@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ThreeCellScene } from "./components/motion-system";
 import {
   ArrowRight, Atom, BookOpen, Brain, Check, ChevronDown, CircleHelp,
   Dna, FlaskConical, GraduationCap, Leaf, Menu, Microscope, Play,
@@ -69,7 +70,8 @@ export default function Home() {
           </div>
           <div className="hero-note"><span className="note-icon"><BookOpen size={16}/></span><span><strong>Built around Biology 9</strong><small>Punjab textbook • 2025–26 edition</small></span></div>
         </div>
-        <div className="hero-art" aria-label="Abstract scientific illustration of a cell">
+        <div className="hero-art" aria-label="Interactive three-dimensional cell model">
+          <ThreeCellScene />
           <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-orbit orbit-three"/>
           <div className="cell-glow"/>
           <div className="cell-shape"><div className="cell-membrane"/><div className="cell-core"><div className="core-dot"/></div><i className="organelle organelle-a"/><i className="organelle organelle-b"/><i className="organelle organelle-c"/><i className="organelle organelle-d"/><i className="organelle organelle-e"/></div>
