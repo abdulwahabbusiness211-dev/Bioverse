@@ -214,3 +214,29 @@ button:focus-visible,a:focus-visible,[role="tab"]:focus-visible{outline:3px soli
  .diagram-key{gap:10px;font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){.meiosis-diagram *,.division-progress i,.division-mode-switch button{transition:none!important;animation:none!important}}
+
+
+/* Real-time 3D specimen hero — Three.js / React Three Fiber */
+.cell-universe{position:relative;min-height:590px;display:flex;flex-direction:column;justify-content:center;padding:24px 0 12px;isolation:isolate}
+.cell-universe:before{content:"";position:absolute;inset:8% 2% 12%;border:1px solid #cfe1d3;border-radius:50%;transform:rotate(-16deg);opacity:.6;pointer-events:none}
+.cell-universe:after{content:"";position:absolute;inset:13% 8% 16%;border:1px dashed #c3d9ca;border-radius:50%;transform:rotate(24deg);opacity:.55;pointer-events:none}
+.cell-universe-kicker{position:relative;z-index:3;display:flex;align-items:center;gap:9px;padding:0 8%;font:8px var(--mono);letter-spacing:.14em;color:#387957}
+.cell-universe-kicker>span:last-child{margin-left:auto;color:#8a9c8e}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#45a879;box-shadow:0 0 0 5px #45a8791c;animation:cellLivePulse 2s infinite}
+.cell-canvas{position:relative;z-index:2;width:100%;height:385px;cursor:grab;touch-action:pan-y}
+.cell-canvas:active{cursor:grabbing}
+.cell-canvas canvas{outline:none}
+.cell-3d-tag{display:block;white-space:nowrap;padding:5px 8px;border:1px solid #c9dcca;background:#f8fcf8e8;color:#2e7650;font:8px var(--mono);letter-spacing:.12em;border-radius:3px;box-shadow:0 4px 18px #244b3212}
+.cell-3d-tag.warm{color:#98643f;border-color:#ead6bf}
+.cell-universe-hud{position:relative;z-index:4;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end;margin:0 5%;padding:14px 16px;background:#ffffffd9;border:1px solid #dce9de;backdrop-filter:blur(14px);box-shadow:0 12px 32px #264c3510}
+.cell-hud-copy>span{display:block;font:8px var(--mono);letter-spacing:.14em;color:#83a08b}
+.cell-hud-copy strong{display:block;margin-top:4px;font:500 20px var(--serif);color:#244b34}
+.cell-hud-copy p{max-width:270px;margin:5px 0 0;color:#718174;font-size:10px;line-height:1.55}
+.cell-hud-actions{display:flex;max-width:240px;justify-content:flex-end;gap:5px;flex-wrap:wrap}
+.cell-hud-actions button{border:1px solid #dce8de;background:#f8fbf8;padding:6px 8px;color:#718174;font-size:8px;cursor:pointer;transition:all .2s}
+.cell-hud-actions button.active{background:#1f704b;color:white;border-color:#1f704b}
+.cell-universe-footer{position:relative;z-index:3;display:flex;justify-content:center;gap:18px;margin-top:12px;color:#8a9a8e;font:7px var(--mono);letter-spacing:.13em}
+@keyframes cellLivePulse{50%{box-shadow:0 0 0 8px #45a87908;opacity:.65}}
+@media(max-width:900px){.cell-universe{min-height:530px}.cell-canvas{height:340px}}
+@media(max-width:700px){.cell-universe{min-height:470px;margin:10px -4% 0;padding-top:18px}.cell-canvas{height:300px}.cell-universe-hud{grid-template-columns:1fr;margin:0 3%;padding:11px}.cell-hud-actions{max-width:none;justify-content:flex-start}.cell-universe-footer{gap:10px;font-size:6px}.cell-universe-kicker{padding:0 4%;font-size:7px}.cell-universe-kicker>span:last-child{font-size:6px}}
+@media(prefers-reduced-motion:reduce){.live-dot{animation:none}}
