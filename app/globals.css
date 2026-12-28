@@ -138,3 +138,79 @@ button:focus-visible,a:focus-visible,[role="tab"]:focus-visible{outline:3px soli
 .flashcard-back .flashcard-flip{background:#ffffff12;border-color:#ffffff55;color:#fff}
 .flashcard-flip:hover{transform:translateY(-2px);background:#e8f3eb}
 @media(max-width:700px){.glossary-card.flashcard,.flashcard-inner{min-height:215px}}
+
+
+/* Cell division studio — interactive process selector and comparison */
+.division-mode-switch{display:flex;gap:8px;margin-top:25px;flex-wrap:wrap}
+.division-mode-switch button{display:flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid #dce7dd;background:#fff;color:#5d7063;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;transition:all .25s}
+.division-mode-switch button small{padding-left:9px;border-left:1px solid #dce7dd;color:#91a096;font-size:9px;font-weight:400}
+.division-mode-switch button.active{background:#1c6847;color:#fff;border-color:#1c6847;box-shadow:0 8px 22px #1c684726}
+.division-mode-switch button.active small{border-color:#ffffff55;color:#d3e8d8}
+.division-progress{height:3px;background:#e7eee8;margin:13px 0 5px;border-radius:9px;overflow:hidden}
+.division-progress i{display:block;height:100%;background:linear-gradient(90deg,#2d8558,#80bda0);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.checkpoint-box{margin-top:12px;padding:14px 15px;border:1px solid #dce9df;border-radius:3px;background:#fbfdfb}
+.checkpoint-box>span{font:8px var(--mono);letter-spacing:.12em;color:#4d8a60}
+.checkpoint-box p{font-size:11px;line-height:1.7;color:#536b59;margin:7px 0 0}
+.diagram-key{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:10px;color:#809087;font-size:8px}
+.diagram-key span{display:flex;align-items:center;gap:6px}
+.diagram-key i{display:inline-block;width:8px;height:8px;border-radius:50%}
+.key-maternal{background:#6c9fc4}.key-paternal{background:#bd8bba}.key-spindle{background:#8dbca0}
+.meiosis-diagram{height:240px;max-width:560px;margin:0 auto;position:relative;display:flex;align-items:center;justify-content:center;perspective:900px;overflow:hidden}
+.meiosis-parent{width:76%;height:76%;position:absolute;top:12%;left:12%;border:2px solid #8dbda0;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,#f1f8f1,#e4f1e7 70%,#d7e9dc);box-shadow:inset 0 0 35px #a8d0b344,0 0 28px #8bbd9b22;transition:all .65s cubic-bezier(.2,.8,.2,1)}
+.pole{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:#57956b;box-shadow:0 0 0 7px #57956b18}
+.pole-left{left:12%}.pole-right{right:12%}
+.homolog{position:absolute;top:50%;width:19px;height:56px;border-radius:12px;transform:translate(-50%,-50%) rotate(32deg);background:linear-gradient(90deg,#548bb5,#a5c8df 48%,#548bb5);box-shadow:0 0 12px #649bc455;transition:all .7s cubic-bezier(.2,.8,.2,1)}
+.homolog i{position:absolute;top:0;left:50%;height:100%;width:3px;background:#e5f2fa;transform:translateX(-50%);border-radius:4px}
+.homolog-b{background:linear-gradient(90deg,#a36e9e,#d8b2d2 48%,#a36e9e);transform:translate(-50%,-50%) rotate(-32deg);box-shadow:0 0 12px #b987b455}
+.homolog-b i{background:#f6e6f2}
+.meiosis-equator{position:absolute;left:50%;top:16%;height:68%;border-left:1px dashed #76a988;opacity:.65}
+.meiosis-daughters{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;opacity:0;transform:scale(.75);transition:all .7s ease}
+.meiosis-child{width:34%;height:66%;border:2px solid #8dbda0;border-radius:50%;background:radial-gradient(ellipse,#f4faf4,#e3f0e6);position:relative;box-shadow:0 0 22px #8bbd9b22}
+.child-pole{position:absolute;top:50%;left:12%;width:8px;height:8px;background:#57956b;border-radius:50%;box-shadow:0 0 0 5px #57956b18}
+.chromosome-mark{position:absolute;left:55%;top:50%;width:10px;height:34px;border-radius:9px;background:#6799bf;transform:translate(-50%,-50%) rotate(32deg);box-shadow:0 0 8px #6799bf66}
+.mark-b{left:70%;background:#bd8bba;transform:translate(-50%,-50%) rotate(-32deg)}
+.meiosis-products{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,65px);grid-template-rows:repeat(2,65px);align-content:center;justify-content:center;gap:20px;opacity:0;transform:scale(.6);transition:all .7s ease}
+.meiosis-products div{border:2px solid #8dbda0;border-radius:50%;background:radial-gradient(circle,#f7fbf7,#e1efe4);position:relative}
+.meiosis-products div:before,.meiosis-products div:after{content:"";position:absolute;width:5px;height:23px;border-radius:8px;top:50%;left:40%;transform:translate(-50%,-50%) rotate(32deg);background:#6799bf}
+.meiosis-products div:after{left:65%;background:#bd8bba;transform:translate(-50%,-50%) rotate(-32deg)}
+.meiosis-stage-1 .homolog-a{left:42%;transform:translate(-50%,-50%) rotate(32deg)}
+.meiosis-stage-1 .homolog-b{left:56%;transform:translate(-50%,-50%) rotate(-32deg)}
+.meiosis-stage-1 .homolog-b i:first-child{background:#6799bf}
+.meiosis-stage-2 .homolog-a{left:43%;transform:translate(-50%,-50%) rotate(0)}
+.meiosis-stage-2 .homolog-b{left:57%;transform:translate(-50%,-50%) rotate(0)}
+.meiosis-stage-3 .homolog-a{left:23%;transform:translate(-50%,-50%) rotate(0)}
+.meiosis-stage-3 .homolog-b{left:77%;transform:translate(-50%,-50%) rotate(0)}
+.meiosis-stage-4 .meiosis-parent{opacity:0;transform:scale(.5)}
+.meiosis-stage-4 .meiosis-daughters{opacity:1;transform:scale(1)}
+.meiosis-stage-5 .meiosis-parent{opacity:0;transform:scale(.5)}
+.meiosis-stage-5 .meiosis-daughters{opacity:1;transform:scale(1)}
+.meiosis-stage-5 .meiosis-child{border-color:#6eaa82}
+.meiosis-stage-6 .meiosis-parent{opacity:0;transform:scale(.5)}
+.meiosis-stage-6 .meiosis-daughters{opacity:1;transform:scale(1)}
+.meiosis-stage-6 .chromosome-mark{transform:translate(-50%,-50%) translateY(-16px) rotate(32deg)}
+.meiosis-stage-6 .mark-b{transform:translate(-50%,-50%) translateY(16px) rotate(-32deg)}
+.meiosis-stage-7 .meiosis-parent,.meiosis-stage-8 .meiosis-parent{opacity:0;transform:scale(.4)}
+.meiosis-stage-7 .meiosis-daughters,.meiosis-stage-8 .meiosis-daughters{opacity:0;transform:scale(.7)}
+.meiosis-stage-7 .meiosis-products,.meiosis-stage-8 .meiosis-products{opacity:1;transform:scale(1)}
+.meiosis-timeline{grid-template-columns:repeat(5,minmax(0,1fr))}
+.division-comparison{padding:55px 7.1% 65px;background:#f0f5f0;display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:center}
+.comparison-heading h2{font:500 clamp(31px,4vw,44px)/1.1 var(--serif);letter-spacing:-.035em;margin:15px 0}
+.comparison-heading h2 em{color:var(--green)}
+.comparison-heading>p{font-size:11px;line-height:1.8;color:#77857b;max-width:300px}
+.comparison-table{background:#fff;border:1px solid #e0e9e1;border-radius:5px;overflow:hidden}
+.comparison-row{display:grid;grid-template-columns:1.1fr 1fr 1fr;align-items:center;gap:12px;padding:14px 17px;border-bottom:1px solid #edf1ed;font-size:10px;color:#6e7d72}
+.comparison-row:last-child{border-bottom:0}
+.comparison-row b{font-size:10px;font-weight:600;color:#3e5c47}
+.comparison-head{background:#f7faf7;font:8px var(--mono);letter-spacing:.1em;color:#87948a}
+.comparison-head strong{font:9px var(--mono);color:#33764d}
+@media(max-width:760px){
+ .division-mode-switch button{flex:1;justify-content:center;padding:10px 9px;font-size:10px}
+ .division-mode-switch button small{display:none}
+ .meiosis-diagram{height:220px}
+ .meiosis-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .division-comparison{grid-template-columns:1fr;gap:20px;padding:38px 6% 45px}
+ .comparison-row{grid-template-columns:.95fr 1fr 1fr;gap:7px;padding:12px 9px;font-size:9px}
+ .comparison-row b{font-size:9px}
+ .diagram-key{gap:10px;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){.meiosis-diagram *,.division-progress i,.division-mode-switch button{transition:none!important;animation:none!important}}
