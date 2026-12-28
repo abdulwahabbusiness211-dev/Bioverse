@@ -1,0 +1,12 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { ArrowLeft, BookOpen, CheckCircle2, RotateCcw, TrendingUp } from "lucide-react";
+import { curriculum } from "@/lib/curriculum";
+type Saved = {chapter:number;topic:string;title:string};
+export default function ProgressPage(){const [items,setItems]=useState<Saved[]>([]);const [ready,setReady]=useState(false);
+ useEffect(()=>{try{const raw=localStorage.getItem("bioverse-completed-lessons");if(raw)setItems(JSON.parse(raw));}catch{}setReady(true)},[]);
+ const total=curriculum.reduce((n,c)=>n+c.topics.length,0);const percent=Math.round(items.length/total*100);
+ function clear(){localStorage.removeItem("bioverse-completed-lessons");setItems([])}
+ return <main className="learning-shell"><header className="learning-top"><Link href="/" className="learning-brand">BIO<span>VERSE</span></Link><Link href="/" className="back-link"><ArrowLeft size={15}/> Home</Link></header><section className="progress-wrap"><span className="eyebrow">YOUR LEARNING JOURNEY</span><h1>Small steps.<br/><em>Real progress.</em></h1><p>Track lessons you mark complete on this device. Your progress stays in this browser and is not sent to a server.</p><div className="progress-overview"><div><span className="eyebrow">LESSONS COMPLETED</span><strong>{ready?items.length:0}<small> / {total}</small></strong></div><div className="progress-ring" style={{background:`conic-gradient(#24794d ${percent*3.6}deg,#e4ece5 0deg)`}}><span>{ready?percent:0}%</span></div></div><div className="progress-bar"><i style={{width:`${percent}%`}}/></div><div className="progress-heading"><h2>Completed lessons</h2><button onClick={clear} disabled={!items.length}><RotateCcw size={14}/> Reset progress</button></div>{items.length?<div className="progress-items">{items.map(item=><Link key={item.chapter+"-"+item.topic} href={`/lesson/${item.chapter}/${item.topic}`}><CheckCircle2 size={17}/><span><strong>{item.title}</strong><small>Chapter {item.chapter}</small></span></Link>)}</div>:<div className="progress-empty"><BookOpen size={27}/><strong>Your learning record starts here.</strong><span>Open a lesson and mark it complete when you understand it.</span><Link href="/#chapters">Explore chapters →</Link></div>}<div className="progress-note"><TrendingUp size={17}/> Progress is stored locally on this device. Clearing browser data may remove it.</div></section></main>
+}
