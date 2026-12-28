@@ -1,5 +1,6 @@
 "use client";
 
+import CellUniverse from "./components/CellUniverse";
 import { useMemo, useState } from "react";
 import {
   ArrowRight, Atom, BookOpen, Brain, Check, ChevronDown, CircleHelp,
@@ -69,16 +70,7 @@ export default function Home() {
           </div>
           <div className="hero-note"><span className="note-icon"><BookOpen size={16}/></span><span><strong>Built around Biology 9</strong><small>Punjab textbook • 2025–26 edition</small></span></div>
         </div>
-        <div className="hero-art" aria-label="Interactive three-dimensional cell model">
-          <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-orbit orbit-three"/>
-          <div className="cell-glow"/>
-          <div className="cell-shape"><div className="cell-membrane"/><div className="cell-core"><div className="core-dot"/></div><i className="organelle organelle-a"/><i className="organelle organelle-b"/><i className="organelle organelle-c"/><i className="organelle organelle-d"/><i className="organelle organelle-e"/></div>
-          <div className="art-label label-top"><span className="label-pip"/> CELL STRUCTURE <small>Explore the building blocks of life</small></div>
-          <div className="art-label label-bottom"><span className="label-pip"/> BIOLOGY / 09 <small>Curiosity starts here</small></div>
-          <div className="floating-chip chip-one"><Dna size={17}/> <span>DNA</span></div>
-          <div className="floating-chip chip-two"><Atom size={17}/> <span>ORGANELLES</span></div>
-          <div className="art-index">01 <span> / 11</span></div>
-        </div>
+        <CellUniverse />
         <div className="hero-bottom"><span>01 — LEARN WITH CLARITY</span><span>SCIENCE, MADE VISIBLE <ArrowRight size={13}/></span></div>
       </section>
 
