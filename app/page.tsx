@@ -8,17 +8,17 @@ import {
 } from "lucide-react";
 
 const chapters = [
-  { n: 1, title: "The Science of Biology", topics: 8, icon: Microscope, color: "mint", desc: "Discover biology, scientific thinking and how biological investigations work." },
-  { n: 2, title: "Biodiversity", topics: 8, icon: Sprout, color: "lime", desc: "Explore the variety of life and the systems used to classify organisms." },
-  { n: 3, title: "The Cell", topics: 5, icon: Atom, color: "blue", desc: "Enter the cell and explore its structures, functions and specialization." },
-  { n: 4, title: "Cell Cycle", topics: 4, icon: Dna, color: "violet", desc: "Understand the cell cycle, mitosis, meiosis and their differences." },
-  { n: 5, title: "Tissues, Organs, and Organ Systems", topics: 4, icon: Brain, color: "peach", desc: "Connect cells into tissues, organs and complete living systems." },
-  { n: 6, title: "Biomolecules", topics: 6, icon: FlaskConical, color: "blue", desc: "Meet the molecules that build and power living organisms." },
-  { n: 7, title: "Enzymes", topics: 5, icon: Zap, color: "lime", desc: "Explore biological catalysts and the factors that affect their activity." },
-  { n: 8, title: "Bioenergetics", topics: 3, icon: Sparkles, color: "peach", desc: "Follow energy through ATP, photosynthesis and cellular respiration." },
-  { n: 9, title: "Plant Physiology", topics: 8, icon: Leaf, color: "mint", desc: "Investigate plant nutrition, transport, gas exchange and osmosis." },
-  { n: 10, title: "Reproduction in Plants", topics: 3, icon: Sprout, color: "violet", desc: "Explore asexual and sexual reproduction in plants." },
-  { n: 11, title: "Biostatistics", topics: 3, icon: Atom, color: "blue", desc: "Use mean, median, mode and bar charts to understand biological data." },
+  { n: 1, slug: "science-of-biology", title: "The Science of Biology", topics: 8, icon: Microscope, color: "mint", desc: "Discover biology, scientific thinking and how biological investigations work." },
+  { n: 2, slug: "biodiversity", title: "Biodiversity", topics: 8, icon: Sprout, color: "lime", desc: "Explore the variety of life and the systems used to classify organisms." },
+  { n: 3, slug: "the-cell", title: "The Cell", topics: 5, icon: Atom, color: "blue", desc: "Enter the cell and explore its structures, functions and specialization." },
+  { n: 4, slug: "cell-cycle", title: "Cell Cycle", topics: 4, icon: Dna, color: "violet", desc: "Understand the cell cycle, mitosis, meiosis and their differences." },
+  { n: 5, slug: "tissues-organs-systems", title: "Tissues, Organs, and Organ Systems", topics: 4, icon: Brain, color: "peach", desc: "Connect cells into tissues, organs and complete living systems." },
+  { n: 6, slug: "biomolecules", title: "Biomolecules", topics: 6, icon: FlaskConical, color: "blue", desc: "Meet the molecules that build and power living organisms." },
+  { n: 7, slug: "enzymes", title: "Enzymes", topics: 5, icon: Zap, color: "lime", desc: "Explore biological catalysts and the factors that affect their activity." },
+  { n: 8, slug: "bioenergetics", title: "Bioenergetics", topics: 3, icon: Sparkles, color: "peach", desc: "Follow energy through ATP, photosynthesis and cellular respiration." },
+  { n: 9, slug: "plant-physiology", title: "Plant Physiology", topics: 8, icon: Leaf, color: "mint", desc: "Investigate plant nutrition, transport, gas exchange and osmosis." },
+  { n: 10, slug: "reproduction-in-plants", title: "Reproduction in Plants", topics: 3, icon: Sprout, color: "violet", desc: "Explore asexual and sexual reproduction in plants." },
+  { n: 11, slug: "biostatistics", title: "Biostatistics", topics: 3, icon: Atom, color: "blue", desc: "Use mean, median, mode and bar charts to understand biological data." },
 ];
 
 const experiences = [
@@ -101,7 +101,7 @@ export default function Home() {
             return <article className="chapter-card" key={chapter.n}>
               <div className="card-top"><span className={"chapter-icon " + chapter.color}><Icon size={21}/></span><span className="chapter-number">CHAPTER {String(chapter.n).padStart(2,"0")}</span></div>
               <h3>{chapter.title}</h3><p>{chapter.desc}</p>
-              <div className="card-bottom"><span>{chapter.topics} sections</span><a href="#study" aria-label={"Explore " + chapter.title}>Explore <ArrowRight size={15}/></a></div>
+              <div className="card-bottom"><span>{chapter.topics} sections</span><a href={"/chapters/" + chapters[chapter.n - 1].slug} aria-label={"Explore " + chapter.title}>Explore <ArrowRight size={15}/></a></div>
             </article>;
           })}
           {filtered.length === 0 && <div className="empty-state">No matching chapters. Try another search.</div>}
@@ -118,7 +118,7 @@ export default function Home() {
           {experiences.map((item, i) => { const Icon = item.icon; return <article className={"experience-card " + item.tone} key={item.title}>
             <div className="experience-meta"><span>{item.tag}</span><span>0{i+1} / 03</span></div>
             <div className="experience-graphic"><div className="graphic-ring ring-a"/><div className="graphic-ring ring-b"/><div className="graphic-core"><Icon size={43} strokeWidth={1.25}/></div><span className="graphic-label">{item.label}</span></div>
-            <h3>{item.title}</h3><p>{item.desc}</p><span className="coming-soon">COMING IN DEVELOPMENT <ArrowRight size={13}/></span>
+            <h3>{item.title}</h3><p>{item.desc}</p><span className="coming-soon"><a href="/lab/cell-cycle">OPEN MITOSIS LAB <ArrowRight size={13}/></a></span>
           </article>; })}
         </div>
       </section>
