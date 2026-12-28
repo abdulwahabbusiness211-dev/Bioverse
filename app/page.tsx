@@ -46,7 +46,7 @@ export default function Home() {
         <nav className={mobileMenu ? "nav-links open" : "nav-links"}>
           <a className="nav-active" href="#chapters">Learn</a>
           <a href="#experiences">Visual Lab</a>
-          <a href="#study">Study tools</a>
+          <a href="/practice">Practice</a>
         </nav>
         <div className="top-actions">
           <a className="quiet-link" href="#chapters">Explore chapters</a>
@@ -124,7 +124,7 @@ export default function Home() {
       </section>
 
       <section className="study-section" id="study">
-        <div className="study-copy"><div className="eyebrow">A BETTER WAY TO REVISE <span className="eyebrow-line"/></div><h2>Build understanding.<br/><em>Keep it for exams.</em></h2><p>Clear explanations, helpful Urdu support, practice activities and revision tools will bring your learning together.</p><a className="button button-light" href="#chapters">Browse the syllabus <ArrowRight size={16}/></a></div>
+        <div className="study-copy"><div className="eyebrow">A BETTER WAY TO REVISE <span className="eyebrow-line"/></div><h2>Build understanding.<br/><em>Keep it for exams.</em></h2><p>Clear explanations, helpful Urdu support, practice activities and revision tools will bring your learning together.</p><div className="study-actions"><a className="button button-light" href="#chapters">Browse the syllabus <ArrowRight size={16}/></a><a className="study-practice-link" href="/practice">Try a knowledge check <ArrowRight size={14}/></a></div></div>
         <div className="study-visual"><div className="study-sheet"><div className="sheet-top"><span>BIOVERSE / STUDY NOTES</span><span>09—BIO</span></div><div className="sheet-title">One concept<br/>at a time.</div><div className="sheet-line"/><div className="sheet-row"><span className="sheet-check"><Check size={12}/></span><span>Simple explanation</span><b>01</b></div><div className="sheet-row"><span className="sheet-check"><Check size={12}/></span><span>Visual understanding</span><b>02</b></div><div className="sheet-row"><span className="sheet-check"><Check size={12}/></span><span>Practice & revise</span><b>03</b></div><div className="sheet-footer">LEARN WITH CURIOSITY <Sparkles size={13}/></div></div><div className="study-stamp">UNDERSTAND<br/>THE WHY.</div></div>
       </section>
 
