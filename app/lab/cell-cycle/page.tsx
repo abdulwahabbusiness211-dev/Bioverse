@@ -48,12 +48,12 @@ export default function CellCycleLab(){
  const progress=useMemo(()=>((stage+1)/stages.length)*100,[stage,stages.length]);
  useEffect(()=>{
   if(!playing)return;
-  const timer=window.setInterval(()=>setStage(value=>{
-   if(value>=stages.length-1){window.clearInterval(timer);setPlaying(false);return value;}
-   return value+1;
-  }),2600);
+  const timer=window.setInterval(()=>setStage(value=>Math.min(stages.length-1,value+1)),2600);
   return()=>window.clearInterval(timer);
  },[playing,mode,stages.length]);
+ useEffect(()=>{
+  if(playing&&stage===stages.length-1)setPlaying(false);
+ },[playing,stage,stages.length]);
  const changeMode=(next:"mitosis"|"meiosis")=>{setPlaying(false);setMode(next);setStage(0);};
  const move=(next:number)=>{setPlaying(false);setStage(Math.max(0,Math.min(stages.length-1,next)));};
  return <main className="lab-page">
